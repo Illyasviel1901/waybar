@@ -1,0 +1,349 @@
+@define-color bg rgba(12, 12, 16, 0.85);
+@define-color bg-solid #0a0a0c;
+@define-color text #e6e9f5;
+@define-color subtext #b4bbd4;
+@define-color muted #5c5f73;
+
+@define-color accent #c29fed;
+@define-color accent-bright #d7b8ff;
+@define-color accent-soft #b58be8;
+@define-color accent-muted #8e6fc2;
+
+@define-color peach #fab387;
+@define-color green #a6e3a1;
+
+@define-color perf @accent-soft;
+@define-color audio @text;
+@define-color mic @subtext;
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    text-shadow: none;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "JetBrainsMono Nerd Font Mono", "Noto Sans";
+    font-size: 12pt;
+    font-weight: 700;
+}
+
+#waybar.main,
+#waybar.secondary {
+    background: transparent;
+}
+
+@keyframes blink-critical {
+    to {
+        color: @accent-bright;
+    }
+}
+
+/* left group */
+#waybar.main #custom-launcher,
+#waybar.main #workspaces,
+#waybar.main #submap,
+#waybar.main #window,
+#waybar.secondary #workspaces,
+#waybar.secondary #submap,
+#waybar.secondary #window {
+    background: @bg;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-top: 1px solid alpha(@accent, 0.28);
+    border-bottom: 1px solid alpha(@accent, 0.28);
+}
+
+/* primary monitor left cap */
+#waybar.main #custom-launcher {
+    color: @accent;
+    font-size: 14pt;
+    padding-left: 14pt;
+    padding-right: 10pt;
+    border-left: 1px solid alpha(@accent, 0.28);
+    border-radius: 18px 0 0 18px;
+}
+
+/* secondary monitor left cap, because launcher is removed */
+#waybar.secondary #workspaces {
+    border-left: 1px solid alpha(@accent, 0.28);
+    border-radius: 18px 0 0 18px;
+}
+
+/* right cap for left group */
+#waybar.main #window,
+#waybar.secondary #window {
+    color: @text;
+    font-weight: 600;
+    padding-left: 6pt;
+    padding-right: 16pt;
+    border-right: 1px solid alpha(@accent, 0.28);
+    border-radius: 0 18px 18px 0;
+}
+
+#waybar.main #submap,
+#waybar.secondary #submap {
+    color: @accent-bright;
+    padding-left: 6pt;
+    padding-right: 6pt;
+}
+
+/* workspaces */
+#waybar.main #workspaces,
+#waybar.secondary #workspaces {
+    padding-left: 4pt;
+    padding-right: 4pt;
+}
+
+#waybar.main #workspaces button,
+#waybar.secondary #workspaces button {
+    min-width: 22px;
+    padding: 0 4px;
+    margin: 0 3px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 11pt;
+    font-weight: 700;
+
+    color: @muted;
+    background: transparent;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#waybar.main #workspaces button.visible,
+#waybar.secondary #workspaces button.visible {
+    color: @text;
+}
+
+#waybar.main #workspaces button.active,
+#waybar.secondary #workspaces button.active {
+    color: @accent-bright;
+    background: alpha(@accent, 0.18);
+    border-color: alpha(@accent, 0.55);
+}
+
+#waybar.main #workspaces button:hover,
+#waybar.secondary #workspaces button:hover {
+    color: @text;
+    background: alpha(@accent, 0.10);
+}
+
+#waybar.main #workspaces button.urgent,
+#waybar.secondary #workspaces button.urgent {
+    color: @accent-bright;
+    background: alpha(@accent, 0.20);
+    animation-name: blink-critical;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* center group - spotify */
+#waybar.main #custom-spotify-icon,
+#waybar.main #custom-prev,
+#waybar.main #custom-play-pause,
+#waybar.main #custom-next,
+#waybar.main #mpris {
+    background: @bg;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-top: 1px solid alpha(@accent, 0.28);
+    border-bottom: 1px solid alpha(@accent, 0.28);
+}
+
+#waybar.main #custom-spotify-icon {
+    color: @accent;
+    font-size: 15pt;
+    padding-left: 14pt;
+    padding-right: 8pt;
+    border-left: 1px solid alpha(@accent, 0.28);
+    border-radius: 18px 0 0 18px;
+}
+
+#waybar.main #custom-prev,
+#waybar.main #custom-next {
+    color: @subtext;
+    padding-left: 6pt;
+    padding-right: 6pt;
+    font-size: 15pt;
+}
+
+#waybar.main #custom-prev:hover,
+#waybar.main #custom-next:hover {
+    color: @accent;
+}
+
+#waybar.main #custom-play-pause {
+    padding-left: 6pt;
+    padding-right: 8pt;
+    font-size: 16pt;
+}
+
+#waybar.main #custom-play-pause.playing {
+    color: @accent;
+}
+
+#waybar.main #custom-play-pause.paused {
+    color: @subtext;
+}
+
+#waybar.main #custom-play-pause:hover {
+    color: @accent;
+}
+
+#waybar.main #mpris {
+    color: @text;
+    font-weight: 600;
+    padding-left: 6pt;
+    padding-right: 16pt;
+    border-right: 1px solid alpha(@accent, 0.28);
+    border-radius: 0 18px 18px 0;
+}
+
+#waybar.main #mpris.paused {
+    color: @subtext;
+}
+
+#waybar.main #mpris.stopped {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+}
+
+/* when nothing is playing on startup mostly, media elements become hidden */
+#waybar.main #custom-spotify-icon.hidden,
+#waybar.main #custom-prev.hidden,
+#waybar.main #custom-play-pause.hidden,
+#waybar.main #custom-next.hidden {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    min-width: 0;
+}
+
+/* RIGHT group */
+#waybar.main #perf,
+#waybar.main #audio,
+#waybar.main #clock,
+#waybar.main #tray,
+#waybar.secondary #audio,
+#waybar.secondary #clock,
+#waybar.secondary #tray {
+    background: @bg;
+    border: 1px solid alpha(@accent, 0.28);
+    border-radius: 18px;
+    margin-left: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 12pt;
+    padding-right: 12pt;
+}
+
+/* language bubble gets the same shape but accent-purple */
+#waybar.main #language {
+    background: @bg;
+    border: 1px solid alpha(@accent-bright, 0.40);
+    border-radius: 18px;
+    margin-left: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 12pt;
+    padding-right: 12pt;
+}
+
+#waybar.main #temperature,
+#waybar.main #cpu,
+#waybar.main #memory.ram {
+    color: @perf;
+    padding-left: 7pt;
+    padding-right: 7pt;
+}
+
+#waybar.main #cpu.critical,
+#waybar.main #memory.ram.critical,
+#waybar.main #temperature.critical {
+    color: @accent-bright;
+    animation-name: blink-critical;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#waybar.main #cpu.warning,
+#waybar.main #memory.ram.warning {
+    color: @peach;
+}
+
+#waybar.main #pulseaudio.output,
+#waybar.secondary #pulseaudio.output {
+    color: @audio;
+    padding-left: 7pt;
+    padding-right: 7pt;
+}
+
+#waybar.main #pulseaudio.input,
+#waybar.secondary #pulseaudio.input {
+    color: @audio;
+    padding-left: 7pt;
+    padding-right: 7pt;
+}
+
+#waybar.main #pulseaudio.output.muted,
+#waybar.main #pulseaudio.input.source-muted,
+#waybar.secondary #pulseaudio.output.muted,
+#waybar.secondary #pulseaudio.input.source-muted {
+    color: @muted;
+}
+
+#waybar.main #language {
+    color: @accent-bright;
+}
+
+#waybar.main #clock,
+#waybar.secondary #clock {
+    color: @accent;
+    font-weight: 800;
+}
+
+#waybar.main #tray,
+#waybar.secondary #tray {
+    padding-left: 10pt;
+    padding-right: 10pt;
+}
+
+#waybar.main #tray menu,
+#waybar.secondary #tray menu {
+    background: @bg-solid;
+    border: 2px solid alpha(@accent, 0.55);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: @text;
+}
+
+#waybar.main #tray menu menuitem,
+#waybar.secondary #tray menu menuitem {
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+#waybar.main #tray menu menuitem:hover,
+#waybar.secondary #tray menu menuitem:hover {
+    background: alpha(@accent, 0.20);
+}
+
+/* Tooltip / Calendar */
+tooltip {
+    background: @bg-solid;
+    border: 2px solid alpha(@accent, 0.55);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+tooltip label {
+    color: @text;
+    font-weight: 500;
+    padding: 4px;
+}
